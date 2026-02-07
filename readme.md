@@ -9,7 +9,7 @@ La interfaz utiliza **Tailwind CSS 4.x** y **EJS** para el renderizado de vistas
 
 ## 📊 Tabla de Secciones
 
-| # | Sección | Descripción | Potenciador |
+| # | Sección | Estatus | Potenciador |
 |---|---------|-------------|-------------|
 | 1 | Configuración inicial del Proyecto (NodeJS) | | 🚀 |
 | 2 | Configuración de Tailwind CSS 4 | | 🎨 |
