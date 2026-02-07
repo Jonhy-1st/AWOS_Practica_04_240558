@@ -1,0 +1,39 @@
+{
+  "name": "awos_practica_04_240558",
+  "version": "1.0.0",
+  "description": "Consumo de APIs de Redes Sociales con OAuth",
+  "homepage": "https://github.com/Jonhy-1st/AWOS_Practica_04_240558#readme",
+  "bugs": {
+    "url": "https://github.com/Jonhy-1st/AWOS_Practica_04_240558/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jonhy-1st/AWOS_Practica_04_240558.git"
+  },
+  "license": "ISC",
+  "author": "Jonhy Neri Hernández",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+   "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/css/output.css",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./public/css/output.css --watch"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "autoprefixer": "^10.4.24",
+    "nodemon": "^3.1.11",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  }
+}
