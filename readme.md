@@ -15,7 +15,7 @@ La interfaz utiliza **Tailwind CSS 4.x** y **EJS** para el renderizado de vistas
 | 2 | Configuración de Tailwind CSS 4 | | 🎨 |
 | 3 | Configuración del Servidor Express | | 🛠️ |
 | 4 | Configuración de API Keys (OAuth) | | ✅ |
-| 5 | Implementación de Passport y Estrategias | | 🛡️ |
+| 5 | Implementación de Passport y Estrategias | | ✅ |
 | 6 | Diseño de Vistas con Tailwind | | 📱 |
 | 7 | Dashboard de Perfil y Consumo de API | | 📊 |
 | 8 | Pruebas, Documentación y Logout | | ✅ |
