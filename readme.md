@@ -22,15 +22,30 @@ La interfaz utiliza **Tailwind CSS 4.x** y **EJS** para el renderizado de vistas
 
 ---
 
-## 🚀 Tecnologías Requeridas
-* **Entorno:** Node.js 18.x o superior.
-* **Framework:** Express 4.x.
-* **Autenticación:** Passport.js y sus estrategias específicas.
-* **Estilos:** Tailwind CSS 4.x.
-* **Vistas:** EJS (Motor de plantillas).
+## Documentación de Practica
+**![1. Uso de APIs Inicio](./public/images/inicio.png)**
 
-## 🛠️ Instalación
-1. Clonar el repositorio.
-2. Ejecutar `npm install` para instalar las dependencias.
-3. Configurar el archivo `.env` con las credenciales de las APIs.
-4. Iniciar con `npm run dev`.
+## Facebook
+
+**![Uso de API de X](./public/images/facebook.png)**
+
+**![Uso de API de X](./public/images/redFB.png.png)**
+
+## Linkedin
+
+**![Uso de API de X](./public/images/link.png)**
+
+## X
+**![Uso de API de X](./public/images/redX.png)**
+**![Uso de API de X](./public/images/X.png)**
+
+## GitHub
+**![Uso de API de X](./public/images/GH.png)**
+**![Uso de API de X](./public/images/redGH.png.png)**
+
+## Discord
+**![Uso de API de X](./public/images/DCLog.png)**
+**![Uso de API de X](./public/images/redDC.pnggit .png)**
+
+
+
