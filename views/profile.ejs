@@ -8,7 +8,6 @@
 </head>
 <body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen p-4">
     <div class="max-w-6xl mx-auto">
-        <!-- Header -->
         <div class="flex justify-between items-center mb-8">
             <h1 class="text-3xl font-bold text-gray-800">Dashboard</h1>
             <a href="/logout" 
@@ -17,10 +16,8 @@
             </a>
         </div>
 
-        <!-- Perfil del Usuario -->
         <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
             <div class="flex flex-col md:flex-row items-center gap-8">
-                <!-- Avatar -->
                 <div class="relative">
                     <% if (user.photos && user.photos[0]) { %>
                         <img src="<%= user.photos[0].value %>" 
@@ -34,7 +31,6 @@
                     <div class="absolute bottom-4 right-4 bg-green-500 w-6 h-6 rounded-full border-2 border-white"></div>
                 </div>
 
-                <!-- Información -->
                 <div class="flex-1 text-center md:text-left">
                     <h2 class="text-4xl font-bold text-gray-800 mb-2">
                         <%= user.displayName || user.username || 'Usuario' %>
@@ -43,7 +39,7 @@
                         Autenticado con 
                         <span class="font-semibold 
                             <%= user.provider === 'facebook' ? 'text-facebook' : '' %>
-                            <%= user.provider === 'linkedin' ? 'text-linkedin' : '' %>
+                            <%= user.provider === 'twitch' ? 'text-[#9146FF]' : '' %>
                             <%= user.provider === 'twitter' ? 'text-twitter' : '' %>
                             <%= user.provider === 'github' ? 'text-github' : '' %>
                             <%= user.provider === 'discord' ? 'text-discord' : '' %>">
@@ -71,18 +67,22 @@
             </div>
         </div>
 
-        <!-- Sección de Contenido de la Red Social -->
         <div class="bg-white rounded-2xl shadow-xl p-8">
             <h3 class="text-2xl font-bold text-gray-800 mb-6">Contenido de <%= user.provider %></h3>
             
             <div id="api-content" class="space-y-6">
-                <!-- Contenido dinámico cargado según la red social -->
                 <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
                     <div class="flex items-center gap-4 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
-                                <!-- Icono según proveedor -->
-                            </svg>
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
+                            <% if (user.provider === 'twitch') { %>
+                                <svg class="w-6 h-6 text-[#9146FF]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/>
+                                </svg>
+                            <% } else { %>
+                                <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M13 9h-2V7h2v2zm0 8h-2v-6h2v6zm-1-15C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                                </svg>
+                            <% } %>
                         </div>
                         <div>
                             <p class="font-semibold text-gray-800">Información de la API</p>
@@ -90,47 +90,40 @@
                         </div>
                     </div>
                     <p class="text-gray-700">
-                        Esta sección mostraría contenido específico de la red social autenticada, 
-                        como publicaciones recientes, seguidores, repositorios (GitHub), 
-                        servidores (Discord), etc.
+                        Esta sección mostraría contenido específico de la red social autenticada.
                     </p>
                     <div class="mt-4 text-sm text-gray-500">
                         <p>Token de acceso disponible para realizar más peticiones a la API.</p>
                     </div>
                 </div>
 
-                <!-- Ejemplo de datos específicos por plataforma -->
-                <% if (user.provider === 'github') { %>
-                <div class="bg-gray-800 text-white p-6 rounded-xl">
-                    <h4 class="font-bold text-lg mb-3">Ejemplo para GitHub:</h4>
-                    <p>Podrías consumir la API de GitHub para mostrar:</p>
+                <% if (user.provider === 'twitch') { %>
+                <div class="bg-[#9146FF] text-white p-6 rounded-xl">
+                    <h4 class="font-bold text-lg mb-3">Ejemplo para Twitch:</h4>
+                    <p>Podrías consumir la API de Twitch (New Helix) para mostrar:</p>
                     <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li>Repositorios públicos del usuario</li>
-                        <li>Eventos recientes (commits, issues)</li>
-                        <li>Seguidores y seguidos</li>
-                        <li>Organizaciones</li>
+                        <li>Estado del stream (si estás en vivo)</li>
+                        <li>Lista de seguidores y suscriptores</li>
+                        <li>Tus clips más populares</li>
+                        <li>Juegos a los que has jugado recientemente</li>
                     </ul>
-                    <button class="mt-4 bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition duration-300">
-                        Cargar Repositorios
+                    <button class="mt-4 bg-[#772ce8] hover:bg-[#5c16c5] px-4 py-2 rounded-lg transition duration-300">
+                        Ver Seguidores
                     </button>
                 </div>
                 <% } %>
 
-                <% if (user.provider === 'facebook') { %>
-                <div class="bg-facebook text-white p-6 rounded-xl">
-                    <h4 class="font-bold text-lg mb-3">Ejemplo para Facebook:</h4>
-                    <p>Con los permisos adecuados podrías mostrar:</p>
+                <% if (user.provider === 'github') { %>
+                <div class="bg-gray-800 text-white p-6 rounded-xl">
+                    <h4 class="font-bold text-lg mb-3">Ejemplo para GitHub:</h4>
                     <ul class="list-disc pl-5 mt-2 space-y-1">
-                        <li>Publicaciones recientes</li>
-                        <li>Amigos (con permisos)</li>
-                        <li>Páginas que sigue</li>
-                        <li>Eventos próximos</li>
+                        <li>Repositorios públicos del usuario</li>
+                        <li>Eventos recientes (commits, issues)</li>
                     </ul>
                 </div>
                 <% } %>
             </div>
 
-            <!-- Botón para consumir más datos -->
             <div class="mt-8 text-center">
                 <button onclick="loadMoreContent()" 
                         class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition duration-300 shadow-md hover:shadow-lg">
@@ -139,9 +132,8 @@
             </div>
         </div>
 
-        <!-- Información técnica -->
         <div class="mt-8 text-center text-gray-500 text-sm">
-            <p>Token de acceso disponible en el servidor. Revisa la documentación de cada API para más endpoints.</p>
+            <p>Token de acceso disponible en el servidor. Revisa la documentación de Twitch para usar los endpoints de Helix.</p>
             <p class="mt-1">Proyecto educativo - Práctica de consumo de APIs con OAuth</p>
         </div>
     </div>
@@ -159,7 +151,6 @@
         `;
         apiContent.appendChild(loadingMsg);
         
-        // Simulación de consumo de API
         setTimeout(() => {
             loadingMsg.remove();
             const newContent = document.createElement('div');

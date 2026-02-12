@@ -21,6 +21,7 @@
     --color-blue-700: oklch(48.8% 0.243 264.376);
     --color-blue-800: oklch(42.4% 0.199 265.638);
     --color-purple-50: oklch(97.7% 0.014 308.299);
+    --color-purple-100: oklch(94.6% 0.033 307.174);
     --color-purple-600: oklch(55.8% 0.288 302.321);
     --color-gray-50: oklch(98.5% 0.002 247.839);
     --color-gray-100: oklch(96.7% 0.003 264.542);
@@ -420,11 +421,14 @@
   .border-yellow-200 {
     border-color: var(--color-yellow-200);
   }
+  .bg-\[\#772ce8\] {
+    background-color: #772ce8;
+  }
+  .bg-\[\#9146FF\] {
+    background-color: #9146FF;
+  }
   .bg-blue-50 {
     background-color: var(--color-blue-50);
-  }
-  .bg-blue-100 {
-    background-color: var(--color-blue-100);
   }
   .bg-blue-600 {
     background-color: var(--color-blue-600);
@@ -444,9 +448,6 @@
   .bg-gray-200 {
     background-color: var(--color-gray-200);
   }
-  .bg-gray-700 {
-    background-color: var(--color-gray-700);
-  }
   .bg-gray-800 {
     background-color: var(--color-gray-800);
   }
@@ -456,11 +457,11 @@
   .bg-green-500 {
     background-color: var(--color-green-500);
   }
-  .bg-linkedin {
-    background-color: var(--color-linkedin);
-  }
   .bg-purple-50 {
     background-color: var(--color-purple-50);
+  }
+  .bg-purple-100 {
+    background-color: var(--color-purple-100);
   }
   .bg-red-500 {
     background-color: var(--color-red-500);
@@ -551,6 +552,9 @@
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
   }
+  .text-\[\#9146FF\] {
+    color: #9146FF;
+  }
   .text-blue-600 {
     color: var(--color-blue-600);
   }
@@ -574,9 +578,6 @@
   }
   .text-gray-800 {
     color: var(--color-gray-800);
-  }
-  .text-linkedin {
-    color: var(--color-linkedin);
   }
   .text-twitter {
     color: var(--color-twitter);
@@ -605,6 +606,20 @@
     --tw-duration: 300ms;
     transition-duration: 300ms;
   }
+  .hover\:bg-\[\#5c16c5\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #5c16c5;
+      }
+    }
+  }
+  .hover\:bg-\[\#772ce8\] {
+    &:hover {
+      @media (hover: hover) {
+        background-color: #772ce8;
+      }
+    }
+  }
   .hover\:bg-blue-500 {
     &:hover {
       @media (hover: hover) {
@@ -616,20 +631,6 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-blue-700);
-      }
-    }
-  }
-  .hover\:bg-blue-800 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-blue-800);
-      }
-    }
-  }
-  .hover\:bg-gray-600 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-gray-600);
       }
     }
   }

@@ -5,7 +5,7 @@ module.exports = {
     extend: {
       colors: {
         facebook: '#1877F2',
-        linkedin: '#0A66C2',
+        twitch: '#9146FF',
         twitter: '#1DA1F2',
         github: '#333333',
         discord: '#5865F2'

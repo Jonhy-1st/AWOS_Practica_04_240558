@@ -1,51 +1,60 @@
 # Práctica: Consumo de APIs de Redes Sociales con OAuth
 
 ## 📝 Descripción
-Esta práctica consiste en el desarrollo de una aplicación web utilizando **Node.js** y **Express** para implementar un sistema de autenticación mediante el protocolo **OAuth 2.0**. El objetivo es integrar 5 redes sociales (Facebook, LinkedIn, Twitter/X, GitHub y Discord), permitiendo el inicio de sesión y la visualización de datos de perfil.
+Desarrollo de una aplicación web con **Node.js** y **Express** para implementar un sistema de autenticación robusto mediante el protocolo **OAuth 2.0**. El proyecto integra el inicio de sesión con 5 plataformas populares, permitiendo la recuperación y visualización de datos de perfil en tiempo real.
 
-La interfaz utiliza **Tailwind CSS 4.x** y **EJS** para el renderizado de vistas desde el servidor.
+### Stack Tecnológico
+* **Backend:** Node.js & Express
+* **Autenticación:** Passport.js (OAuth 2.0)
+* **Frontend:** EJS & Tailwind CSS 4.x
 
 ---
 
-## 📊 Tabla de Secciones
+## 📊 Estado del Proyecto
 
 | # | Sección | Estatus | Potenciador |
-|---|---------|-------------|-------------|
-| 1 | Configuración inicial del Proyecto (NodeJS) | ✅| 🚀 |
-| 2 | Configuración de Tailwind CSS 4 | | 🎨 |
-| 3 | Configuración del Servidor Express | | ✅ |
-| 4 | Configuración de API Keys (OAuth) | | ✅ |
-| 5 | Implementación de Passport y Estrategias | | ✅ |
-| 6 | Diseño de Vistas con Tailwind | | ✅ |
-| 7 | Dashboard de Perfil y Consumo de API | | ✅ |
-| 8 | Pruebas, Documentación y Logout | | ✅ |
+|---|---------|:---:|:---:|
+| 1 | Configuración inicial del Proyecto (NodeJS) | Finalizado | ✅ |
+| 2 | Configuración de Tailwind CSS 4 | Finalizado | ✅ |
+| 3 | Configuración del Servidor Express | Finalizado | ✅ |
+| 4 | Configuración de API Keys (OAuth) | Finalizado | ✅ |
+| 5 | Implementación de Passport y Estrategias | Finalizado | ✅ |
+| 6 | Diseño de Vistas con Tailwind | Finalizado | ✅ |
+| 7 | Dashboard de Perfil y Consumo de API | Finalizado | ✅ |
+| 8 | Pruebas, Documentación y Logout | Finalizado | ✅ |
 
 ---
 
-## Documentación de Practica
-**![1. Uso de APIs Inicio](./public/images/inicio.png)**
+## 📸 Evidencias de Implementación
 
-## Facebook
+### 🏠 Inicio del Sistema
+![Uso de APIs Inicio](./public/images/inicio.png)
 
-**![Uso de API de X](./public/images/facebook.png)**
+---
 
-**![Uso de API de X](./public/images/redFB.png.png)**
+### 🔵 Facebook
+Visualización de la integración y el retorno de datos desde Graph API.
+![Login Facebook](./public/images/facebook.png)
+![Dashboard Facebook](./public/images/redFB.png)
 
-## Linkedin
+### 🟣 Twitch
+*Nota: Integración de estrategia OAuth para la comunidad gaming.*
+![Login Twitch](./public/images/image.png)
 
-**![Uso de API de X](./public/images/link.png)**
+### ⚫ X (Twitter)
+Implementación del flujo de autenticación con la API de X.
+![Dashboard X](./public/images/redX.png)
+![Login X](./public/images/X.png)
 
-## X
-**![Uso de API de X](./public/images/redX.png)**
-**![Uso de API de X](./public/images/X.png)**
+### 🐙 GitHub
+Acceso a datos de desarrollador mediante GitHub OAuth.
+![Login GitHub](./public/images/GH.png)
+![Dashboard GitHub](./public/images/redGH.png)
 
-## GitHub
-**![Uso de API de X](./public/images/GH.png)**
-**![Uso de API de X](./public/images/redGH.png.png)**
+### 🎮 Discord
+Integración con la API de Discord para obtener información del usuario.
+![Login Discord](./public/images/DCLog.png)
+![Dashboard Discord](./public/images/redDC.png)
 
-## Discord
-**![Uso de API de X](./public/images/DCLog.png)**
-**![Uso de API de X](./public/images/redDC.pnggit .png)**
-
-
+---
 

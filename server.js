@@ -5,13 +5,19 @@ const cors = require('cors');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 40558;
+const PORT = process.env.PORT || 3000;
 
 // Configuración básica
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
+
+// --- SOLUCIÓN CIERRE DE SESIÓN (AGREGADO) ---
+app.use((req, res, next) => {
+    res.set('Cache-Control', 'no-cache, private, no-store, must-revalidate, max-stale=0, post-check=0, pre-check=0');
+    next();
+});
 
 // Configuración de sesión - ACTUALIZADA
 app.use(session({

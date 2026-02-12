@@ -4,28 +4,27 @@ const passport = require('passport');
 // --- 1. ESTRATEGIAS ---
 const FacebookStrategy = require('passport-facebook').Strategy;
 const GitHubStrategy = require('passport-github2').Strategy;
-const LinkedInStrategy = require('passport-linkedin-oauth2').Strategy;
+const TwitchStrategy = require('passport-twitch-new').Strategy; // Cambiado de LinkedIn a Twitch
 const TwitterStrategy = require('passport-twitter').Strategy;
 const DiscordStrategy = require('passport-discord').Strategy;
 
 // --- 2. CONFIGURACIÓN ---
 
-// LinkedIn - Configuración OpenID Connect
-passport.use(new LinkedInStrategy({
-    clientID: process.env.LINKEDIN_CLIENT_ID,
-    clientSecret: process.env.LINKEDIN_CLIENT_SECRET,
-    callbackURL: process.env.LINKEDIN_CALLBACK_URL,
-    scope: ['openid', 'profile', 'email'],
-    state: true,
-    userProfileURL: "https://api.linkedin.com/v2/userinfo" 
+// Twitch - Configuración
+passport.use(new TwitchStrategy({
+    clientID: process.env.TWITCH_CLIENT_ID,
+    clientSecret: process.env.TWITCH_CLIENT_SECRET,
+    callbackURL: process.env.TWITCH_CALLBACK_URL,
+    scope: 'user_read' // Alcance básico para leer perfil
 }, (accessToken, refreshToken, profile, done) => {
     try {
+        // Normalizamos el perfil de Twitch
         const userProfile = {
-            id: profile.id || (profile._json && profile._json.sub),
-            displayName: profile.displayName || (profile._json && profile._json.name),
-            emails: profile.emails || (profile._json ? [{ value: profile._json.email }] : []),
-            photos: profile.photos || (profile._json ? [{ value: profile._json.picture }] : []),
-            provider: 'linkedin'
+            id: profile.id,
+            displayName: profile.display_name,
+            emails: [{ value: profile.email }],
+            photos: [{ value: profile.profile_image_url }],
+            provider: 'twitch'
         };
         return done(null, userProfile);
     } catch (e) {
@@ -48,7 +47,7 @@ passport.use(new GitHubStrategy({
     callbackURL: process.env.GITHUB_CALLBACK_URL
 }, (at, rt, profile, done) => done(null, profile)));
 
-// Twitter/X (Ajustado para usar tu .env)
+// Twitter/X
 passport.use(new TwitterStrategy({
     consumerKey: process.env.TWITTER_API_KEY,
     consumerSecret: process.env.TWITTER_API_SECRET,
@@ -69,12 +68,12 @@ passport.deserializeUser((obj, done) => done(null, obj));
 
 // --- 3. RUTAS ---
 
-// LinkedIn Callback Protegido
-router.get('/auth/linkedin', passport.authenticate('linkedin'));
-router.get('/auth/linkedin/callback', (req, res, next) => {
-    passport.authenticate('linkedin', (err, user) => {
+// Twitch Routes
+router.get('/auth/twitch', passport.authenticate('twitch'));
+router.get('/auth/twitch/callback', (req, res, next) => {
+    passport.authenticate('twitch', (err, user) => {
         if (err) {
-            console.log("💡 Info: Intento de LinkedIn fallido o caducado.");
+            console.log("💡 Info: Intento de Twitch fallido o caducado.");
             return res.redirect('/');
         }
         if (!user) return res.redirect('/');
@@ -82,7 +81,7 @@ router.get('/auth/linkedin/callback', (req, res, next) => {
     })(req, res, next);
 });
 
-// Rutas Estándar
+// Resto de Rutas Estándar
 router.get('/auth/facebook', passport.authenticate('facebook', { scope: ['email'] }));
 router.get('/auth/facebook/callback', passport.authenticate('facebook', { successRedirect: '/profile', failureRedirect: '/' }));
 
